@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Carrito</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="page page-cart">
+<div class="container">
+    <div class="cart-header">
+        <h2>Carrito</h2>
+        <a class="btn btn-outline" th:href="@{/}">← Volver al catálogo</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(items)}" class="empty">
+        Tu carrito está vacío.
+    </div>
+
+    <div th:if="${!#lists.isEmpty(items)}">
+        <table class="cart-table">
+            <thead>
+            <tr>
+                <th>Producto</th>
+                <th class="right">Precio</th>
+                <th class="center">Cant.</th>
+                <th class="right">Subtotal</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="it : ${items}">
+                <td th:text="${it.nombre}">Nombre</td>
+                <td class="right" th:text="${#numbers.formatDecimal(it.precioUnitario,1,2)}">0.00</td>
+                <td class="center" th:text="${it.cantidad}">1</td>
+                <td class="right" th:text="${#numbers.formatDecimal(it.subtotal,1,2)}">0.00</td>
+                <td class="right">
+                    <form th:action="@{/carrito/eliminar}" method="post">
+                        <input type="hidden" name="productoId" th:value="${it.productoId}">
+                        <button class="btn btn-link danger" type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="cart-total">
+            <span>Total:</span>
+            <strong th:text="${#numbers.formatDecimal(total,1,2)}">0.00</strong>
+        </div>
+
+        <form th:action="@{/carrito/limpiar}" method="post">
+            <button class="btn btn-outline" type="submit">Limpiar carrito</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
+

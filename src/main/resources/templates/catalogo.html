@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Catálogo</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/app.js}"></script>
+</head>
+<body class="page page-catalogo">
+<div class="container">
+    <header class="header">
+        <h1>Demostración de Carrito de Compra Básico</h1>
+        <p class="subtitle">Catálogo de productos</p>
+        <a class="btn btn-cart-link" th:href="@{/carrito}">🛒 Carrito</a>
+    </header>
+
+    <div class="grid" th:if="${productos != null}">
+        <div class="card" th:each="p : ${productos}">
+            <div class="img-wrap">
+                <!-- si tu tabla no tiene imagen, muestra un placeholder -->
+                <img th:src="@{/img/placeholder.png}" alt="Producto">
+            </div>
+            <div class="card-body">
+                <div class="name" th:text="${p.nombre}">Nombre</div>
+                <div class="price" th:text="${#numbers.formatDecimal(p.precio,1,2)}">0.00</div>
+
+                <form th:action="@{/carrito/agregar}" method="post" class="add-form">
+                    <input type="hidden" name="productoId" th:value="${p.id}">
+                    <div class="qty-row">
+                        <input class="qty-input" type="number" name="cantidad" min="1" value="1" required>
+                    </div>
+                    <button type="submit" class="btn btn-add">AGREGAR</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <p th:if="${productos == null or #lists.isEmpty(productos)}">No hay productos.</p>
+</div>
+</body>
+</html>
+

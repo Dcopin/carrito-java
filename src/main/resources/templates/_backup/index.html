@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<body>
+<div th:replace="fragments/layout :: *">
+    <div th:fragment="content">
+        <h1 class="mb-4">Catálogo</h1>
+
+        <div class="row g-3">
+            <div class="col-md-4" th:each="p : ${productos}">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${p.nombre}">Nombre</h5>
+                        <p class="card-text">
+                            <strong>Precio:</strong> Q<span th:text="${#numbers.formatDecimal(p.precio,1,2)}">0.00</span><br>
+                            <strong>Stock:</strong> <span th:text="${p.stock}">0</span>
+                        </p>
+                        <form th:action="@{/ui/carrito/agregar}" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="id" th:value="${p.id}">
+                            <input class="form-control" type="number" name="cantidad" min="1" value="1" required>
+                            <button class="btn btn-primary" type="submit">Agregar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

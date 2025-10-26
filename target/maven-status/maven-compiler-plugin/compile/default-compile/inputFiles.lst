@@ -1,0 +1,12 @@
+/home/dcopinm/proyectos/carrito-sb/src/main/java/com/carrito/CarritoSbApplication.java
+/home/dcopinm/proyectos/carrito-sb/src/main/java/com/carrito/domain/model/CartItem.java
+/home/dcopinm/proyectos/carrito-sb/src/main/java/com/carrito/domain/model/CartItemTest.java
+/home/dcopinm/proyectos/carrito-sb/src/main/java/com/carrito/domain/model/Producto.java
+/home/dcopinm/proyectos/carrito-sb/src/main/java/com/carrito/domain/service/ProductoService.java
+/home/dcopinm/proyectos/carrito-sb/src/main/java/com/carrito/domain/service/ProductoServiceImpl.java
+/home/dcopinm/proyectos/carrito-sb/src/main/java/com/carrito/domain/service/ShoppingCart.java
+/home/dcopinm/proyectos/carrito-sb/src/main/java/com/carrito/domain/service/ShoppingCartService.java
+/home/dcopinm/proyectos/carrito-sb/src/main/java/com/carrito/domain/service/ShoppingCartServiceImpl.java
+/home/dcopinm/proyectos/carrito-sb/src/main/java/com/carrito/infra/db/ProductoRepository.java
+/home/dcopinm/proyectos/carrito-sb/src/main/java/com/carrito/web/CartController.java
+/home/dcopinm/proyectos/carrito-sb/src/main/java/com/carrito/web/CatalogController.java
